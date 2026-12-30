@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AgriConnect — Farm Fresh, Direct to You</title>
+  <meta name="description" content="AgriConnect connects Indian farmers directly with families for farm-fresh vegetables, fruits, grains, and organic produce with transparent pricing." />
+  <meta property="og:title" content="AgriConnect — Farm Fresh, Direct to You" />
+  <meta property="og:description" content="Farm-to-doorstep marketplace connecting local Indian farmers directly with customers." />
+  <meta property="og:type" content="website" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🌱</text></svg>" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500;1,700&family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/styles.css" />
+</head>
+<body>
+
+  <!-- ─── TOAST CONTAINER ─── -->
+  <div class="toast-wrap" id="toastWrap" aria-live="polite"></div>
+
+  <!-- ─── MOBILE NAVIGATION DRAWER ─── -->
+  <div class="mobile-drawer-overlay" id="mobileDrawerOverlay" onclick="closeMobileDrawer()"></div>
+  <aside class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+    <div class="mobile-drawer-hdr">
+      <span class="logo">🌱&nbsp;Agri<span>Connect</span></span>
+      <button type="button" class="c-close" aria-label="Close menu" onclick="closeMobileDrawer()">✕</button>
+    </div>
+    <div class="mobile-drawer-links" id="mobileDrawerLinks"></div>
+  </aside>
+
+  <!-- ─── CART OVERLAY ─── -->
+  <div class="c-overlay" id="cOverlay" onclick="closeCart()"></div>
+  <aside class="c-side" id="cSide" aria-label="Shopping cart">
+    <div class="c-hdr">
+      <h3>🛒 Your Cart</h3>
+      <button type="button" class="c-close" aria-label="Close cart" onclick="closeCart()">✕</button>
+    </div>
+    <div class="c-items" id="cItems"></div>
+    <div class="c-footer">
+      <div class="c-total"><span>Total</span><span id="cTotal">₹0</span></div>
+      <button type="button" class="c-checkout" onclick="handleCheckout()">Proceed to Checkout →</button>
+    </div>
+  </aside>
+
+  <!-- ─── ORDER SUCCESS MODAL ─── -->
+  <div class="modal-overlay" id="orderModal" role="dialog" aria-modal="true" aria-labelledby="orderModalTitle">
+    <div class="modal" style="text-align:center;">
+      <div style="font-size:3.5rem;margin-bottom:1rem;">🎉</div>
+      <h3 id="orderModalTitle">Order Placed!</h3>
+      <p style="font-size:.88rem;color:#6b5540;margin-bottom:1.5rem;line-height:1.6;">
+        Order <b id="orderModalId">#AC-00000</b> has been placed and the farmer has been notified. Estimated delivery: <b>24–48 hours.</b>
+      </p>
+      <button type="button" class="btn btn-primary btn-full" onclick="closeOrderModal()">Continue Shopping</button>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+    PAGE: HOME
+  ═══════════════════════════════════════ -->
+  <div id="page-home" class="page active">
+    <div class="topbar">🌿 <b>Free delivery</b> on orders ₹499+ &nbsp;·&nbsp; Serving <b>60+ cities</b> &nbsp;·&nbsp; <b>Harvested within 24 hrs</b></div>
+    <nav>
+      <div class="nav-left">
+        <button type="button" class="mobile-menu-btn" aria-label="Open menu" onclick="openMobileDrawer('home')">☰</button>
+        <button type="button" class="logo" onclick="goTo('home')">🌱&nbsp;Agri<span>Connect</span></button>
+      </div>
+      <ul class="nav-links">
+        <li><button type="button" onclick="scrollSection('shop')">Shop</button></li>
+        <li><button type="button" onclick="scrollSection('how')">Our Produce</button></li>
+        <li><button type="button" onclick="scrollSection('farmers')">Farmers</button></li>
+      </ul>
+      <div class="nav-right">
+        <input class="nav-search" id="homeSearch" type="search" placeholder="🔍 Search produce…" oninput="handleSearch(this.value)" onkeydown="if(event.key==='Enter')scrollSection('shop')" aria-label="Search produce" />
+        <button type="button" class="btn-nav btn-nav-outline hide-mobile" onclick="goTo('customer-login')">Customer Login</button>
+        <button type="button" class="btn-nav btn-nav-terra hide-mobile" onclick="goTo('farmer-login')">Farmer Login</button>
+        <button type="button" class="nav-cart" id="homeCartBtn" onclick="openCart()">🛒 Cart <span class="cart-badge" id="homeCartCount">0</span></button>
+      </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-content">
+        <div class="hero-pill">🌾 From Field to Your Doorstep</div>
+        <h1>Farm Fresh Groceries,<em>No Middlemen.</em></h1>
+        <p class="hero-desc">AgriConnect links you directly with local farmers across India. Every vegetable, fruit, and grain is fresh from the farm — transparent pricing, ethical sourcing, genuine quality.</p>
+        <div class="hero-btns">
+          <button type="button" class="btn btn-primary" onclick="scrollSection('shop')">🛒 Shop Fresh Now</button>
+          <button type="button" class="btn btn-ghost" onclick="goTo('customer-login')">Create Account →</button>
+        </div>
+        <div class="hero-stats">
+          <div><span class="hs-num">2,800+</span><div class="hs-label">Partner Farmers</div></div>
+          <div><span class="hs-num">65K+</span><div class="hs-label">Happy Customers</div></div>
+          <div><span class="hs-num">24 hrs</span><div class="hs-label">Harvest to Door</div></div>
+          <div><span class="hs-num">100%</span><div class="hs-label">Chemical Free</div></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CATEGORIES -->
+    <div class="categories" role="tablist" aria-label="Product categories">
+      <button type="button" class="cat-pill active" data-cat="All" onclick="setCat(this,'All')">🥬 All Fresh</button>
+      <button type="button" class="cat-pill" data-cat="Vegetables" onclick="setCat(this,'Vegetables')">🍅 Vegetables</button>
+      <button type="button" class="cat-pill" data-cat="Fruits" onclick="setCat(this,'Fruits')">🍊 Fruits</button>
+      <button type="button" class="cat-pill" data-cat="Grains & Pulses" onclick="setCat(this,'Grains & Pulses')">🌾 Grains &amp; Pulses</button>
+      <button type="button" class="cat-pill" data-cat="Dairy & Eggs" onclick="setCat(this,'Dairy & Eggs')">🥛 Dairy &amp; Eggs</button>
+      <button type="button" class="cat-pill" data-cat="Herbs & Spices" onclick="setCat(this,'Herbs & Spices')">🌿 Herbs &amp; Spices</button>
+      <button type="button" class="cat-pill" data-cat="Dry Fruits" onclick="setCat(this,'Dry Fruits')">🥜 Dry Fruits</button>
+      <button type="button" class="cat-pill" data-cat="Honey & Jams" onclick="setCat(this,'Honey & Jams')">🍯 Honey &amp; Jams</button>
+    </div>
+
+    <!-- PRODUCTS -->
+    <section class="featured" id="shop">
+      <div class="feat-hdr">
+        <div>
+          <div class="sec-tag">Seasonal Picks</div>
+          <h2 class="disp">What's <em>Fresh</em> This Week</h2>
+        </div>
+        <button type="button" class="arr-link" onclick="resetCatalogFilters()">View All Products →</button>
+      </div>
+      <div class="pgrid" id="homeProductGrid"></div>
+    </section>
+
+    <!-- WHY -->
+    <div class="why">
+      <div class="wi"><div class="wi-icon">🌾</div><h3>Direct from Farm</h3><p>Zero intermediaries. Farmers list their own produce and set fair prices.</p></div>
+      <div class="wi"><div class="wi-icon">⏱️</div><h3>Harvested in 24 hrs</h3><p>Every item picked within 24 hours of your order.</p></div>
+      <div class="wi"><div class="wi-icon">🔍</div><h3>Full Traceability</h3><p>Scan any product to see which farm it came from.</p></div>
+      <div class="wi"><div class="wi-icon">💚</div><h3>Fair Farmer Pay</h3><p>Farmers earn 40–60% more than through traditional mandis.</p></div>
+    </div>
+
+    <!-- GALLERY -->
+    <section class="gallery" id="how">
+      <div class="sec-tag">Our Produce</div>
+      <h2 class="disp">Straight from <em>Nature's</em> Best</h2>
+      <div class="ggrid">
+        <div class="gb reveal" onclick="resetCatalogFilters()"><img src="https://images.pexels.com/photos/1268101/pexels-photo-1268101.jpeg?auto=compress&cs=tinysrgb&w=700&h=800&fit=crop" alt="Organic farm fields" loading="lazy" /><div class="gb-lbl">Our Farms</div></div>
+        <div class="gb reveal" onclick="filterByFooterCat('Vegetables')"><img src="https://images.pexels.com/photos/2255935/pexels-photo-2255935.jpeg?auto=compress&cs=tinysrgb&w=800&h=400&fit=crop" alt="Fresh vegetables" loading="lazy" /><div class="gb-lbl">Fresh Vegetables</div></div>
+        <div class="gb reveal" onclick="filterByFooterCat('Fruits')"><img src="https://images.pexels.com/photos/1128678/pexels-photo-1128678.jpeg?auto=compress&cs=tinysrgb&w=400&h=400&fit=crop" alt="Tropical fruits" loading="lazy" /><div class="gb-lbl">Tropical Fruits</div></div>
+        <div class="gb reveal" onclick="filterByFooterCat('Grains & Pulses')"><img src="https://images.pexels.com/photos/533360/pexels-photo-533360.jpeg?auto=compress&cs=tinysrgb&w=800&h=400&fit=crop" alt="Grains and pulses" loading="lazy" /><div class="gb-lbl">Grains &amp; Pulses</div></div>
+      </div>
+    </section>
+
+    <!-- FARMERS -->
+    <section class="farmers-sec" id="farmers">
+      <div class="farm-hdr">
+        <div>
+          <div class="sec-tag">Our Network</div>
+          <h2 class="disp">The Hands Behind <em>Your Food</em></h2>
+        </div>
+        <button type="button" class="arr-link" onclick="goTo('farmer-login')">Join as Farmer →</button>
+      </div>
+      <div class="fgrid">
+        <div class="fcard reveal"><img src="https://images.pexels.com/photos/2382665/pexels-photo-2382665.jpeg?auto=compress&cs=tinysrgb&w=400&h=533&fit=crop" alt="Rajan Patil" loading="lazy" /><div class="frat">⭐ 4.9</div><div class="finfo"><div class="fname">Rajan Patil</div><div class="floc">📍 Nashik, Maharashtra</div><div class="ftags"><span class="ftag">Tomatoes</span><span class="ftag">Grapes</span></div></div></div>
+        <div class="fcard reveal"><img src="https://images.pexels.com/photos/3622609/pexels-photo-3622609.jpeg?auto=compress&cs=tinysrgb&w=400&h=533&fit=crop" alt="Priya Krishnamurthy" loading="lazy" /><div class="frat">⭐ 4.8</div><div class="finfo"><div class="fname">Priya Krishnamurthy</div><div class="floc">📍 Ooty, Tamil Nadu</div><div class="ftags"><span class="ftag">Greens</span><span class="ftag">Carrots</span></div></div></div>
+        <div class="fcard reveal"><img src="https://images.pexels.com/photos/2255935/pexels-photo-2255935.jpeg?auto=compress&cs=tinysrgb&w=400&h=533&fit=crop" alt="Suresh Malhotra" loading="lazy" /><div class="frat">⭐ 5.0</div><div class="finfo"><div class="fname">Suresh Malhotra</div><div class="floc">📍 Ratnagiri, Maharashtra</div><div class="ftags"><span class="ftag">Alphonso Mango</span></div></div></div>
+        <div class="fcard reveal"><img src="https://images.pexels.com/photos/2886937/pexels-photo-2886937.jpeg?auto=compress&cs=tinysrgb&w=400&h=533&fit=crop" alt="Kavitha Reddy" loading="lazy" /><div class="frat">⭐ 4.7</div><div class="finfo"><div class="fname">Kavitha Reddy</div><div class="floc">📍 Kurnool, Andhra Pradesh</div><div class="ftags"><span class="ftag">Chillies</span><span class="ftag">Turmeric</span></div></div></div>
+      </div>
+    </section>
+
+    <!-- TESTIMONIALS -->
+    <section class="testi-sec">
+      <div class="testi-deco">"</div>
+      <div class="t-top">
+        <div>
+          <div class="sec-tag" style="color:var(--amber)">Real Stories</div>
+          <h2 class="disp disp-lt">Customers Who <em>Love It</em> Fresh</h2>
+        </div>
+      </div>
+      <div class="tgrid">
+        <div class="tc reveal"><div class="tc-stars">★★★★★</div><p class="tc-txt">"The mangoes arrived the morning after they were picked. Nothing in any supermarket comes close."</p><div class="tc-auth"><div class="tc-av"><img src="https://images.pexels.com/photos/733872/pexels-photo-733872.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" alt="Ananya Sharma" loading="lazy" /></div><div><div class="tc-name">Ananya Sharma</div><div class="tc-meta">Bangalore · since 2023</div></div></div><span class="tc-prod">Alphonso Mangoes</span></div>
+        <div class="tc reveal"><div class="tc-stars">★★★★★</div><p class="tc-txt">"My kids now look up the farmer before every order. It has made eating healthy a whole family experience."</p><div class="tc-auth"><div class="tc-av"><img src="https://images.pexels.com/photos/1222271/pexels-photo-1222271.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" alt="Rohan Mehta" loading="lazy" /></div><div><div class="tc-name">Rohan Mehta</div><div class="tc-meta">Hyderabad · since 2022</div></div></div><span class="tc-prod">Weekly Veggie Box</span></div>
+        <div class="tc reveal"><div class="tc-stars">★★★★★</div><p class="tc-txt">"Prices are lower than my local market and quality is so much better. The spinach stayed crisp for 5 days!"</p><div class="tc-auth"><div class="tc-av"><img src="https://images.pexels.com/photos/774909/pexels-photo-774909.jpeg?auto=compress&cs=tinysrgb&w=80&h=80&fit=crop" alt="Meera Iyer" loading="lazy" /></div><div><div class="tc-name">Meera Iyer</div><div class="tc-meta">Chennai · since 2023</div></div></div><span class="tc-prod">Baby Spinach &amp; Greens</span></div>
+      </div>
+    </section>
+
+    <!-- CTA SPLIT -->
+    <div class="cta-split">
+      <div class="cta-half customer">
+        <div class="sec-tag" style="color:rgba(253,250,245,.6)">For Customers</div>
+        <h3>Eat <em>Honest,</em><br />Eat Fresh</h3>
+        <p>Join 65,000+ families getting farm-direct produce at prices that beat your local market — with full transparency on every item.</p>
+        <div class="cta-img-strip">
+          <img src="https://images.pexels.com/photos/1327838/pexels-photo-1327838.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop" alt="Tomatoes" loading="lazy" />
+          <img src="https://images.pexels.com/photos/2363345/pexels-photo-2363345.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop" alt="Mangoes" loading="lazy" />
+          <img src="https://images.pexels.com/photos/1306559/pexels-photo-1306559.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop" alt="Carrots" loading="lazy" />
+        </div>
+        <button type="button" class="btn btn-ghost" onclick="goTo('customer-login')">Create Customer Account →</button>
+      </div>
+      <div class="cta-half farmer">
+        <div class="sec-tag" style="color:rgba(253,250,245,.6)">For Farmers</div>
+        <h3>Sell Direct,<br /><em>Earn More</em></h3>
+        <p>List your produce, set your prices, and connect directly with thousands of customers. Earn 40–60% more than traditional mandis.</p>
+        <div class="cta-img-strip">
+          <img src="https://images.pexels.com/photos/2382665/pexels-photo-2382665.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop" alt="Farmer Rajan" loading="lazy" />
+          <img src="https://images.pexels.com/photos/3622609/pexels-photo-3622609.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop" alt="Farmer Priya" loading="lazy" />
+          <img src="https://images.pexels.com/photos/1268101/pexels-photo-1268101.jpeg?auto=compress&cs=tinysrgb&w=120&h=120&fit=crop" alt="Farm fields" loading="lazy" />
+        </div>
+        <button type="button" class="btn btn-ghost" onclick="goTo('farmer-login')">Register Your Farm →</button>
+      </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+      <div class="ft">
+        <div class="fb">
+          <span class="fb-logo">🌱&nbsp;Agri<span>Connect</span></span>
+          <p>Connecting farmers and families across India with honest, traceable food — harvested today, at your table tomorrow.</p>
+          <div class="fsoc">
+            <button type="button" class="fsi" aria-label="X" onclick="showToast('Follow @AgriConnectIN on X','success')">𝕏</button>
+            <button type="button" class="fsi" aria-label="LinkedIn" onclick="showToast('Follow AgriConnect on LinkedIn','success')">in</button>
+            <button type="button" class="fsi" aria-label="Instagram" onclick="showToast('Follow @AgriConnectIN on Instagram','success')">📸</button>
+            <button type="button" class="fsi" aria-label="YouTube" onclick="showToast('Watch farmer stories on YouTube','success')">▶</button>
+          </div>
+        </div>
+        <div class="fc">
+          <h4>Shop</h4>
+          <button type="button" onclick="filterByFooterCat('Vegetables')">Vegetables</button>
+          <button type="button" onclick="filterByFooterCat('Fruits')">Fruits</button>
+          <button type="button" onclick="filterByFooterCat('Grains & Pulses')">Grains &amp; Pulses</button>
+          <button type="button" onclick="filterByFooterCat('Dairy & Eggs')">Dairy &amp; Eggs</button>
+          <button type="button" onclick="filterByFooterCat('Honey & Jams')">Honey &amp; Jams</button>
+        </div>
+        <div class="fc">
+          <h4>Farmers</h4>
+          <button type="button" onclick="goTo('farmer-login')">Register Farm</button>
+          <button type="button" onclick="goTo('farmer-login')">Farmer Login</button>
+          <button type="button" onclick="scrollSection('farmers')">Partner Network</button>
+        </div>
+        <div class="fc">
+          <h4>Company</h4>
+          <button type="button" onclick="scrollSection('how')">Our Produce</button>
+          <button type="button" onclick="goTo('customer-login')">Customer Account</button>
+          <button type="button" onclick="showToast('Contact us at support@agriconnect.example','success')">Contact Us</button>
+        </div>
+      </div>
+      <div class="fb-bot">
+        <span>© 2026 AgriConnect &nbsp;·&nbsp; Made with 💚 in India</span>
+        <div class="fbadges"><span class="fbadge">SSL Secure</span><span class="fbadge">FSSAI Certified</span><span class="fbadge">ISO 22000</span></div>
+      </div>
+    </footer>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+    PAGE: CUSTOMER LOGIN / REGISTER
+  ═══════════════════════════════════════ -->
+  <div id="page-customer-login" class="page">
+    <div class="auth-page">
+      <div class="auth-visual">
+        <img src="https://images.pexels.com/photos/2255935/pexels-photo-2255935.jpeg?auto=compress&cs=tinysrgb&w=900&h=1200&fit=crop" alt="Fresh produce" />
+        <div class="auth-visual-content">
+          <button type="button" class="auth-brand" onclick="goTo('home')">🌱&nbsp;Agri<span>Connect</span></button>
+          <div>
+            <div class="auth-tagline">
+              <h2>Fresh Food,<em>Honest Prices.</em></h2>
+              <p>Shop directly from verified farmers. Know exactly where your food comes from and support the people who grow it.</p>
+            </div>
+            <div class="auth-stats" style="margin-top:2rem;">
+              <div><span class="auth-stat-num">65K+</span><div class="auth-stat-label">Happy Customers</div></div>
+              <div><span class="auth-stat-num">2,800+</span><div class="auth-stat-label">Partner Farmers</div></div>
+              <div><span class="auth-stat-num">24 hrs</span><div class="auth-stat-label">Harvest to Door</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-box">
+          <button type="button" class="auth-back" onclick="goTo('home')">← Back to Storefront</button>
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" onclick="switchAuthTab(this,'c-login')">Sign In</button>
+            <button type="button" class="auth-tab" onclick="switchAuthTab(this,'c-register')">Create Account</button>
+          </div>
+
+          <div class="auth-form-wrap active" id="c-login">
+            <div class="auth-title">Welcome back 👋</div>
+            <p class="auth-sub">Sign in to your customer account to shop fresh produce.</p>
+            <div class="demo-box">
+              <div class="demo-box-text"><b>Demo Account:</b> <code>demo@example.com</code> / <code>demo1234</code></div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="fillDemoCustomer()">Fill Demo</button>
+            </div>
+            <div id="c-login-alert"></div>
+            <div class="social-btns">
+              <button type="button" class="social-btn" onclick="socialLogin('Google')">G Continue with Google</button>
+              <button type="button" class="social-btn" onclick="socialLogin('Facebook')">f Continue with Facebook</button>
+            </div>
+            <div class="divider">or sign in with email</div>
+            <div class="form-group">
+              <label class="form-label" for="c-email">Email Address</label>
+              <div class="input-icon"><span class="icon">✉️</span><input class="form-input" id="c-email" type="email" placeholder="you@example.com" /></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-pass">Password</label>
+              <div class="input-icon">
+                <span class="icon">🔒</span>
+                <input class="form-input" id="c-pass" type="password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')customerLogin()" />
+                <button class="pw-toggle" onclick="togglePw('c-pass',this)" type="button" aria-label="Toggle password visibility">👁️</button>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+              <label style="display:flex;align-items:center;gap:.4rem;font-size:.8rem;cursor:pointer;">
+                <input type="checkbox" style="accent-color:var(--forest);" /> Remember me
+              </label>
+              <button type="button" class="text-link-btn" onclick="forgotPassword('customer')">Forgot password?</button>
+            </div>
+            <button type="button" class="btn btn-primary btn-full" onclick="customerLogin()">Sign In to Account →</button>
+            <div class="auth-footer-txt">Don't have an account? <button type="button" onclick="switchAuthTab(null,'c-register')">Create one free</button></div>
+            <div class="auth-footer-txt" style="margin-top:.5rem;">Are you a farmer? <button type="button" onclick="goTo('farmer-login')">Farmer login →</button></div>
+          </div>
+
+          <div class="auth-form-wrap" id="c-register">
+            <div class="auth-title">Join AgriConnect 🌱</div>
+            <p class="auth-sub">Create your customer account and start shopping fresh farm produce today.</p>
+            <div id="c-reg-alert"></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="c-fname">First Name</label><input class="form-input" id="c-fname" type="text" placeholder="Ananya" /></div>
+              <div class="form-group"><label class="form-label" for="c-lname">Last Name</label><input class="form-input" id="c-lname" type="text" placeholder="Sharma" /></div>
+            </div>
+            <div class="form-group"><label class="form-label" for="c-reg-email">Email Address</label><input class="form-input" id="c-reg-email" type="email" placeholder="you@example.com" /></div>
+            <div class="form-group"><label class="form-label" for="c-phone">Phone Number</label><div class="input-icon"><span class="icon">📱</span><input class="form-input" id="c-phone" type="tel" placeholder="+91 98765 43210" /></div></div>
+            <div class="form-group"><label class="form-label" for="c-city">City</label><input class="form-input" id="c-city" type="text" placeholder="Hyderabad" /></div>
+            <div class="form-group">
+              <label class="form-label" for="c-reg-pass">Password</label>
+              <div class="input-icon"><span class="icon">🔒</span><input class="form-input" id="c-reg-pass" type="password" placeholder="Min 8 characters" /><button class="pw-toggle" onclick="togglePw('c-reg-pass',this)" type="button" aria-label="Toggle password visibility">👁️</button></div>
+              <div class="form-hint">Use 8+ characters with a mix of letters, numbers &amp; symbols.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="c-reg-pass2">Confirm Password</label>
+              <input class="form-input" id="c-reg-pass2" type="password" placeholder="Repeat password" />
+            </div>
+            <label style="display:flex;align-items:flex-start;gap:.5rem;font-size:.8rem;margin-bottom:1.5rem;cursor:pointer;line-height:1.5;">
+              <input type="checkbox" id="c-terms" style="accent-color:var(--forest);margin-top:.15rem;flex-shrink:0;" />
+              I agree to the <span style="color:var(--terra);font-weight:500;">Terms of Service</span> &amp; <span style="color:var(--terra);font-weight:500;">Privacy Policy</span>
+            </label>
+            <button type="button" class="btn btn-primary btn-full" onclick="customerRegister()">Create Account →</button>
+            <div class="auth-footer-txt">Already have an account? <button type="button" onclick="switchAuthTab(null,'c-login')">Sign in</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+    PAGE: FARMER LOGIN / REGISTER
+  ═══════════════════════════════════════ -->
+  <div id="page-farmer-login" class="page">
+    <div class="auth-page">
+      <div class="auth-visual">
+        <img src="https://images.pexels.com/photos/1268101/pexels-photo-1268101.jpeg?auto=compress&cs=tinysrgb&w=900&h=1200&fit=crop" alt="Farm fields" />
+        <div class="auth-visual-content">
+          <button type="button" class="auth-brand" onclick="goTo('home')">🌱&nbsp;Agri<span>Connect</span></button>
+          <div>
+            <div class="auth-tagline">
+              <h2>Grow More,<em>Earn More.</em></h2>
+              <p>List your produce directly, set your own prices, and reach thousands of customers. No middlemen, no hidden fees.</p>
+            </div>
+            <div class="auth-stats" style="margin-top:2rem;">
+              <div><span class="auth-stat-num">2,800+</span><div class="auth-stat-label">Farmers Onboard</div></div>
+              <div><span class="auth-stat-num">40–60%</span><div class="auth-stat-label">More Earnings</div></div>
+              <div><span class="auth-stat-num">₹0</span><div class="auth-stat-label">Listing Fee</div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div class="auth-box">
+          <button type="button" class="auth-back" onclick="goTo('home')">← Back to Storefront</button>
+          <div class="auth-tabs">
+            <button type="button" class="auth-tab active" onclick="switchAuthTab(this,'f-login')">Farmer Sign In</button>
+            <button type="button" class="auth-tab" onclick="switchAuthTab(this,'f-register')">Register Farm</button>
+          </div>
+
+          <div class="auth-form-wrap active" id="f-login">
+            <div class="farmer-badge">🌾 Farmer Portal</div>
+            <div class="auth-title">Welcome back, Farmer 👨‍🌾</div>
+            <p class="auth-sub">Sign in to your farm dashboard to manage listings and orders.</p>
+            <div class="demo-box">
+              <div class="demo-box-text"><b>Demo Farmer:</b> <code>farmer@demo.com</code> / <code>farm1234</code></div>
+              <button type="button" class="btn btn-outline btn-sm" onclick="fillDemoFarmer()">Fill Demo</button>
+            </div>
+            <div id="f-login-alert"></div>
+            <div class="form-group">
+              <label class="form-label" for="f-email">Registered Email / Mobile</label>
+              <div class="input-icon"><span class="icon">✉️</span><input class="form-input" id="f-email" type="text" placeholder="farmer@example.com or +91…" /></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-pass">Password</label>
+              <div class="input-icon">
+                <span class="icon">🔒</span>
+                <input class="form-input" id="f-pass" type="password" placeholder="Enter your password" onkeydown="if(event.key==='Enter')farmerLogin()" />
+                <button class="pw-toggle" onclick="togglePw('f-pass',this)" type="button" aria-label="Toggle password visibility">👁️</button>
+              </div>
+            </div>
+            <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1.5rem;">
+              <label style="display:flex;align-items:center;gap:.4rem;font-size:.8rem;cursor:pointer;"><input type="checkbox" style="accent-color:var(--forest);" /> Keep me signed in</label>
+              <button type="button" class="text-link-btn" onclick="forgotPassword('farmer')">Forgot password?</button>
+            </div>
+            <button type="button" class="btn btn-secondary btn-full" onclick="farmerLogin()">Sign In to Farm Dashboard →</button>
+            <div class="auth-footer-txt">Not a registered farmer? <button type="button" onclick="switchAuthTab(null,'f-register')">Register your farm</button></div>
+            <div class="auth-footer-txt" style="margin-top:.5rem;">Are you a customer? <button type="button" onclick="goTo('customer-login')">Customer login →</button></div>
+          </div>
+
+          <div class="auth-form-wrap" id="f-register">
+            <div class="farmer-badge">🌾 Farmer Registration</div>
+            <div class="auth-title">Register Your Farm 🚜</div>
+            <p class="auth-sub">Join 2,800+ farmers already selling directly to customers. Registration is <b>free</b>.</p>
+            <div id="f-reg-alert"></div>
+            <div class="form-row">
+              <div class="form-group"><label class="form-label" for="f-fname">First Name</label><input class="form-input" id="f-fname" type="text" placeholder="Rajan" /></div>
+              <div class="form-group"><label class="form-label" for="f-lname">Last Name</label><input class="form-input" id="f-lname" type="text" placeholder="Patil" /></div>
+            </div>
+            <div class="form-group"><label class="form-label" for="f-farmname">Farm Name</label><input class="form-input" id="f-farmname" type="text" placeholder="e.g. Patil Organic Farm" /></div>
+            <div class="form-group"><label class="form-label" for="f-reg-email">Email Address</label><input class="form-input" id="f-reg-email" type="email" placeholder="farmer@example.com" /></div>
+            <div class="form-group"><label class="form-label" for="f-mobile">Mobile Number</label><div class="input-icon"><span class="icon">📱</span><input class="form-input" id="f-mobile" type="tel" placeholder="+91 98765 43210" /></div></div>
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="f-state">State</label>
+                <select class="form-select" id="f-state">
+                  <option value="">Select State</option>
+                  <option>Andhra Pradesh</option><option>Gujarat</option><option>Himachal Pradesh</option>
+                  <option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option>
+                  <option>Maharashtra</option><option>Punjab</option><option>Rajasthan</option>
+                  <option>Tamil Nadu</option><option>Telangana</option><option>Uttar Pradesh</option>
+                  <option>Uttarakhand</option><option>West Bengal</option>
+                </select>
+              </div>
+              <div class="form-group"><label class="form-label" for="f-district">District / City</label><input class="form-input" id="f-district" type="text" placeholder="Nashik" /></div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-crops">Primary Crops</label>
+              <input class="form-input" id="f-crops" type="text" placeholder="e.g. Tomatoes, Onions, Grapes" />
+              <div class="form-hint">Separate multiple crops with commas.</div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-acres">Farm Size (in Acres)</label>
+              <input class="form-input" id="f-acres" type="number" min="0.5" step="0.5" placeholder="e.g. 5" />
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="f-reg-pass">Password</label>
+              <div class="input-icon"><span class="icon">🔒</span><input class="form-input" id="f-reg-pass" type="password" placeholder="Min 8 characters" /><button class="pw-toggle" onclick="togglePw('f-reg-pass',this)" type="button" aria-label="Toggle password visibility">👁️</button></div>
+            </div>
+            <label style="display:flex;align-items:flex-start;gap:.5rem;font-size:.8rem;margin-bottom:1.5rem;cursor:pointer;line-height:1.5;">
+              <input type="checkbox" id="f-terms" style="accent-color:var(--forest);margin-top:.15rem;flex-shrink:0;" />
+              I agree to the <span style="color:var(--terra);font-weight:500;">Farmer Terms</span> &amp; verify that all provided information is accurate.
+            </label>
+            <button type="button" class="btn btn-secondary btn-full" onclick="farmerRegister()">Register &amp; Get Started →</button>
+            <div class="auth-footer-txt">Already registered? <button type="button" onclick="switchAuthTab(null,'f-login')">Sign in</button></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+    PAGE: CUSTOMER DASHBOARD
+  ═══════════════════════════════════════ -->
+  <div id="page-customer-dashboard" class="page">
+    <div class="topbar">🌿 <b>Free delivery</b> on orders ₹499+ &nbsp;·&nbsp; Serving <b>60+ cities</b></div>
+    <nav>
+      <div class="nav-left">
+        <button type="button" class="mobile-menu-btn" aria-label="Open dashboard menu" onclick="openMobileDrawer('customer')">☰</button>
+        <button type="button" class="logo" onclick="goTo('home')">🌱&nbsp;Agri<span>Connect</span></button>
+      </div>
+      <ul class="nav-links">
+        <li><button type="button" onclick="showDashSection('overview')">Overview</button></li>
+        <li><button type="button" onclick="showDashSection('orders')">My Orders</button></li>
+        <li><button type="button" onclick="showDashSection('shop-dash')">Shop</button></li>
+        <li><button type="button" onclick="showDashSection('profile')">Profile</button></li>
+      </ul>
+      <div class="nav-right">
+        <button type="button" class="nav-user hide-mobile" onclick="showDashSection('profile')">
+          <span class="nav-avatar" id="navAvatarC">A</span>
+          <span class="nav-uname" id="navNameC">Ananya</span>
+        </button>
+        <button type="button" class="nav-cart" onclick="openCart()">🛒 Cart <span class="cart-badge" id="dashCartCount">0</span></button>
+        <button type="button" class="btn-nav btn-nav-outline hide-mobile" onclick="logout()">Log out</button>
+      </div>
+    </nav>
+
+    <div class="dash-layout">
+      <aside class="dash-sidebar">
+        <div class="dash-user-info">
+          <div class="dash-avatar" id="sideAvatarC">A</div>
+          <div class="dash-user-name" id="sideNameC">Ananya Sharma</div>
+          <div class="dash-user-role">Customer Account</div>
+        </div>
+        <div class="sidebar-section">Main</div>
+        <ul class="sidebar-nav">
+          <li><button type="button" class="active" data-sec="overview" onclick="showDashSection('overview',this)"><span class="nav-icon">🏠</span> Overview</button></li>
+          <li><button type="button" data-sec="orders" onclick="showDashSection('orders',this)"><span class="nav-icon">📦</span> My Orders</button></li>
+          <li><button type="button" data-sec="shop-dash" onclick="showDashSection('shop-dash',this)"><span class="nav-icon">🛒</span> Shop Fresh</button></li>
+          <li><button type="button" data-sec="wishlist" onclick="showDashSection('wishlist',this)"><span class="nav-icon">❤️</span> Wishlist</button></li>
+        </ul>
+        <div class="sidebar-section">Account</div>
+        <ul class="sidebar-nav">
+          <li><button type="button" data-sec="profile" onclick="showDashSection('profile',this)"><span class="nav-icon">👤</span> My Profile</button></li>
+          <li><button type="button" data-sec="address" onclick="showDashSection('address',this)"><span class="nav-icon">📍</span> Addresses</button></li>
+          <li><button type="button" data-sec="payments" onclick="showDashSection('payments',this)"><span class="nav-icon">💳</span> Payment Methods</button></li>
+          <li><button type="button" onclick="logout()"><span class="nav-icon">🚪</span> Log out</button></li>
+        </ul>
+      </aside>
+
+      <main class="dash-main" id="dashMain">
+        <!-- Overview -->
+        <div id="ds-overview">
+          <div class="dash-topbar">
+            <h1><span id="greetPrefix" style="color:var(--soil);font-style:normal;">Good morning</span>, <span id="greetName">Ananya</span> 👋</h1>
+            <button type="button" class="btn btn-primary btn-sm" onclick="showDashSection('shop-dash')">🛒 Shop Now</button>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon green">📦</div><div class="stat-val" id="statCustomerOrders">6</div><div class="stat-lbl">Total Orders</div><div class="stat-trend">↑ Live synced</div></div>
+            <div class="stat-card"><div class="stat-icon orange">🌾</div><div class="stat-val">5</div><div class="stat-lbl">Farmers Supported</div><div class="stat-trend">↑ 1 new this week</div></div>
+            <div class="stat-card"><div class="stat-icon amber">💰</div><div class="stat-val" id="statCustomerSpent">₹1,351</div><div class="stat-lbl">Total Spent</div><div class="stat-trend">Direct farm prices</div></div>
+            <div class="stat-card"><div class="stat-icon blue">❤️</div><div class="stat-val" id="statCustomerWishlist">2</div><div class="stat-lbl">Wishlist Items</div><div class="stat-trend">Tap ♡ to save more</div></div>
+          </div>
+
+          <div class="orders-section">
+            <div class="section-hdr"><h3>Recent Orders</h3><button type="button" class="btn btn-outline btn-sm" onclick="showDashSection('orders')">View All</button></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Order ID</th><th>Items</th><th>Amount</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="customerRecentOrdersBody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div class="orders-section">
+            <div class="section-hdr"><h3>Recommended For You</h3></div>
+            <div class="rec-grid">
+              <div class="rec-card">
+                <div class="rec-img"><img src="https://images.pexels.com/photos/1327838/pexels-photo-1327838.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop" alt="Cherry Tomatoes" /></div>
+                <div class="rec-info"><div class="rec-farmer">Rajan Farms · Nashik</div><div class="rec-name">Organic Cherry Tomatoes</div><div class="rec-footer"><span class="rec-price">₹85 <span style="font-size:.7rem;color:#9a8070;font-weight:400;">/500g</span></span><button type="button" class="rec-btn" onclick="addToCartById('p-1',this,false)">+ Add</button></div></div>
+              </div>
+              <div class="rec-card">
+                <div class="rec-img"><img src="https://images.pexels.com/photos/1638280/pexels-photo-1638280.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop" alt="Raw Forest Honey" /></div>
+                <div class="rec-info"><div class="rec-farmer">Bee Valley · Coorg</div><div class="rec-name">Raw Forest Honey</div><div class="rec-footer"><span class="rec-price">₹280 <span style="font-size:.7rem;color:#9a8070;font-weight:400;">/500ml</span></span><button type="button" class="rec-btn" onclick="addToCartById('p-6',this,false)">+ Add</button></div></div>
+              </div>
+              <div class="rec-card">
+                <div class="rec-img"><img src="https://images.pexels.com/photos/2325843/pexels-photo-2325843.jpeg?auto=compress&cs=tinysrgb&w=400&h=250&fit=crop" alt="Baby Spinach" /></div>
+                <div class="rec-info"><div class="rec-farmer">Green Fields · Ooty</div><div class="rec-name">Baby Spinach &amp; Greens</div><div class="rec-footer"><span class="rec-price">₹55 <span style="font-size:.7rem;color:#9a8070;font-weight:400;">/bunch</span></span><button type="button" class="rec-btn" onclick="addToCartById('p-3',this,false)">+ Add</button></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- All Orders -->
+        <div id="ds-orders" style="display:none;">
+          <div class="dash-topbar"><h1>My <span>Orders</span></h1></div>
+          <div class="orders-section">
+            <div class="section-hdr">
+              <h3>All Orders</h3>
+              <select class="form-select" id="c-order-filter" style="width:170px;" onchange="renderCustomerOrders()" aria-label="Filter orders by status">
+                <option value="all">All Orders</option>
+                <option value="delivered">Delivered</option>
+                <option value="transit">In Transit</option>
+                <option value="pending">Pending</option>
+                <option value="cancelled">Cancelled</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Order ID</th><th>Items</th><th>Amount</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="customerAllOrdersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- Shop Dash -->
+        <div id="ds-shop-dash" style="display:none;">
+          <div class="dash-topbar"><h1>Shop <span>Fresh</span></h1><button type="button" class="btn btn-primary btn-sm" onclick="openCart()">View Cart</button></div>
+          <div class="pgrid" id="dashShopGrid" style="margin-bottom:2rem;"></div>
+        </div>
+
+        <!-- Profile -->
+        <div id="ds-profile" style="display:none;">
+          <div class="dash-topbar"><h1>My <span>Profile</span></h1><button type="button" class="btn btn-primary btn-sm" onclick="saveProfile()">Save Changes</button></div>
+          <div class="profile-grid">
+            <div class="profile-card">
+              <h4>Personal Information</h4>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label" for="prof-fname">First Name</label><input class="form-input" id="prof-fname" value="Ananya" /></div>
+                <div class="form-group"><label class="form-label" for="prof-lname">Last Name</label><input class="form-input" id="prof-lname" value="Sharma" /></div>
+              </div>
+              <div class="form-group"><label class="form-label" for="prof-email">Email</label><input class="form-input" id="prof-email" value="ananya@example.com" /></div>
+              <div class="form-group"><label class="form-label" for="prof-phone">Phone</label><input class="form-input" id="prof-phone" value="+91 98765 43210" /></div>
+              <div class="form-group"><label class="form-label" for="prof-city">City</label><input class="form-input" id="prof-city" value="Bangalore" /></div>
+            </div>
+            <div class="profile-card">
+              <h4>Change Password</h4>
+              <div class="form-group"><label class="form-label" for="pw-current">Current Password</label><input class="form-input" id="pw-current" type="password" placeholder="••••••••" /></div>
+              <div class="form-group"><label class="form-label" for="pw-new">New Password</label><input class="form-input" id="pw-new" type="password" placeholder="Min 8 characters" /></div>
+              <div class="form-group"><label class="form-label" for="pw-confirm">Confirm New Password</label><input class="form-input" id="pw-confirm" type="password" placeholder="Repeat new password" /></div>
+              <button type="button" class="btn btn-outline" onclick="updatePassword()">Update Password</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Address -->
+        <div id="ds-address" style="display:none;">
+          <div class="dash-topbar"><h1>My <span>Addresses</span></h1><button type="button" class="btn btn-primary btn-sm" onclick="showToast('Address management requires backend storage.','success')">+ Add Address</button></div>
+          <div class="profile-grid">
+            <div class="profile-card" style="border:2px solid var(--sage);">
+              <h4 style="margin-bottom:.8rem;">🏠 Home <span style="background:var(--sage);color:#fff;font-size:.65rem;padding:.2rem .5rem;border-radius:3px;">DEFAULT</span></h4>
+              <p style="font-size:.85rem;line-height:1.7;color:#6b5540;">Ananya Sharma<br />42, Indiranagar 1st Stage,<br />Bangalore - 560038<br />Karnataka, India<br />📱 +91 98765 43210</p>
+            </div>
+            <div class="profile-card">
+              <h4 style="margin-bottom:.8rem;">🏢 Office</h4>
+              <p style="font-size:.85rem;line-height:1.7;color:#6b5540;">Ananya Sharma<br />WeWork, Embassy Tech Village,<br />Outer Ring Road, Bangalore - 560103<br />Karnataka, India<br />📱 +91 98765 43210</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Payments -->
+        <div id="ds-payments" style="display:none;">
+          <div class="dash-topbar"><h1>Payment <span>Methods</span></h1><button type="button" class="btn btn-primary btn-sm" onclick="showToast('Connect Razorpay / Stripe for live payments.','success')">+ Add Card</button></div>
+          <div class="profile-grid">
+            <div class="profile-card" style="border:2px solid var(--sage);"><div style="font-size:1.4rem;margin-bottom:.5rem;">💳</div><div style="font-size:.88rem;font-weight:600;margin-bottom:.2rem;">Visa ending in 4242</div><div style="font-size:.76rem;color:#8a7060;">Expires 12/27 · Default</div></div>
+            <div class="profile-card"><div style="font-size:1.4rem;margin-bottom:.5rem;">📱</div><div style="font-size:.88rem;font-weight:600;margin-bottom:.2rem;">UPI — ananya@okicici</div><div style="font-size:.76rem;color:#8a7060;">Linked &amp; Verified</div></div>
+          </div>
+        </div>
+
+        <!-- Wishlist -->
+        <div id="ds-wishlist" style="display:none;">
+          <div class="dash-topbar"><h1>My <span>Wishlist</span></h1></div>
+          <div class="rec-grid" id="wishlistGrid"></div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <!-- ═══════════════════════════════════════
+    PAGE: FARMER DASHBOARD
+  ═══════════════════════════════════════ -->
+  <div id="page-farmer-dashboard" class="page">
+    <div class="topbar">🌾 Farmer Portal &nbsp;·&nbsp; <b>AgriConnect</b> &nbsp;·&nbsp; Your next payout: <b>₹4,280</b> on 2 Apr 2026</div>
+    <nav>
+      <div class="nav-left">
+        <button type="button" class="mobile-menu-btn" aria-label="Open farmer menu" onclick="openMobileDrawer('farmer')">☰</button>
+        <button type="button" class="logo" onclick="goTo('home')">🌱&nbsp;Agri<span>Connect</span></button>
+      </div>
+      <ul class="nav-links">
+        <li><button type="button" onclick="showFarmerSection('f-overview')">Dashboard</button></li>
+        <li><button type="button" onclick="showFarmerSection('f-products')">My Listings</button></li>
+        <li><button type="button" onclick="showFarmerSection('f-orders')">Orders</button></li>
+        <li><button type="button" onclick="showFarmerSection('f-earnings')">Earnings</button></li>
+      </ul>
+      <div class="nav-right">
+        <button type="button" class="nav-user hide-mobile" onclick="showFarmerSection('f-profile')">
+          <span class="nav-avatar" style="background:var(--forest);" id="navAvatarF">R</span>
+          <span class="nav-uname" id="navNameF">Rajan</span>
+        </button>
+        <button type="button" class="btn-nav btn-nav-outline" onclick="logout()">Log out</button>
+      </div>
+    </nav>
+
+    <div class="dash-layout">
+      <aside class="dash-sidebar farmer-dash-sidebar">
+        <div class="dash-user-info">
+          <div class="dash-avatar" id="farmSideAvatar">R</div>
+          <div class="dash-user-name" id="farmSideName">Rajan Patil</div>
+          <div class="dash-user-role">🌾 Verified Farmer</div>
+        </div>
+        <div class="sidebar-section">Farm</div>
+        <ul class="sidebar-nav">
+          <li><button type="button" class="active" data-sec="f-overview" onclick="showFarmerSection('f-overview',this)"><span class="nav-icon">📊</span> Dashboard</button></li>
+          <li><button type="button" data-sec="f-products" onclick="showFarmerSection('f-products',this)"><span class="nav-icon">🌱</span> My Listings</button></li>
+          <li><button type="button" data-sec="f-add" onclick="showFarmerSection('f-add',this)"><span class="nav-icon">➕</span> Add Product</button></li>
+          <li><button type="button" data-sec="f-orders" onclick="showFarmerSection('f-orders',this)"><span class="nav-icon">📦</span> Orders</button></li>
+        </ul>
+        <div class="sidebar-section">Finance</div>
+        <ul class="sidebar-nav">
+          <li><button type="button" data-sec="f-earnings" onclick="showFarmerSection('f-earnings',this)"><span class="nav-icon">💰</span> Earnings</button></li>
+          <li><button type="button" data-sec="f-profile" onclick="showFarmerSection('f-profile',this)"><span class="nav-icon">👤</span> Farm Profile</button></li>
+          <li><button type="button" onclick="logout()"><span class="nav-icon">🚪</span> Log out</button></li>
+        </ul>
+      </aside>
+
+      <main class="dash-main" id="farmerDashMain">
+        <!-- F: OVERVIEW -->
+        <div id="fs-f-overview">
+          <div class="dash-topbar">
+            <h1>Welcome, <span id="farmerGreet">Rajan</span> 🌾</h1>
+            <button type="button" class="btn btn-primary btn-sm" onclick="showFarmerSection('f-add')">+ Add Product</button>
+          </div>
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon green">💰</div><div class="stat-val">₹18,420</div><div class="stat-lbl">This Month Earnings</div><div class="stat-trend">↑ 23% from last month</div></div>
+            <div class="stat-card"><div class="stat-icon orange">📦</div><div class="stat-val" id="statFarmerOrders">5</div><div class="stat-lbl">Recent Orders</div><div class="stat-trend">Live order queue</div></div>
+            <div class="stat-card"><div class="stat-icon amber">🌱</div><div class="stat-val" id="statFarmerActive">7</div><div class="stat-lbl">Active Listings</div><div class="stat-trend">Synced with storefront</div></div>
+            <div class="stat-card"><div class="stat-icon blue">⭐</div><div class="stat-val">4.9</div><div class="stat-lbl">Average Rating</div><div class="stat-trend">312 total reviews</div></div>
+          </div>
+
+          <div class="orders-section">
+            <div class="section-hdr"><h3>Earnings — Last 7 Days</h3><span style="font-size:.78rem;color:#8a7060;">Total: ₹18,420</span></div>
+            <div class="chart-bar-wrap" id="earningsChart"></div>
+            <div class="chart-labels" id="chartLabels"></div>
+          </div>
+
+          <div class="orders-section">
+            <div class="section-hdr"><h3>Recent Orders</h3><button type="button" class="btn btn-outline btn-sm" onclick="showFarmerSection('f-orders')">View All</button></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Qty</th><th>Amount</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="farmerRecentOrdersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- F: PRODUCTS -->
+        <div id="fs-f-products" style="display:none;">
+          <div class="dash-topbar"><h1>My <span>Listings</span></h1><button type="button" class="btn btn-primary btn-sm" onclick="showFarmerSection('f-add')">+ Add Product</button></div>
+          <div class="orders-section">
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Product</th><th>Category</th><th>Price</th><th>Stock</th><th>Orders</th><th>Status</th><th>Actions</th></tr></thead>
+                <tbody id="farmerProductsTable"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- F: ADD PRODUCT -->
+        <div id="fs-f-add" style="display:none;">
+          <div class="dash-topbar"><h1>Add <span>New Listing</span></h1></div>
+          <div class="add-product-section">
+            <div class="add-product-grid">
+              <div>
+                <div class="form-row">
+                  <div class="form-group"><label class="form-label" for="np-name">Product Name *</label><input class="form-input" id="np-name" placeholder="e.g. Organic Alphonso Mangoes" /></div>
+                  <div class="form-group">
+                    <label class="form-label" for="np-cat">Category *</label>
+                    <select class="form-select" id="np-cat">
+                      <option value="">Select Category</option>
+                      <option>Vegetables</option><option>Fruits</option><option>Grains &amp; Pulses</option>
+                      <option>Dairy &amp; Eggs</option><option>Herbs &amp; Spices</option>
+                      <option>Dry Fruits</option><option>Honey &amp; Jams</option><option>Cold-Press Oils</option>
+                    </select>
+                  </div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group"><label class="form-label" for="np-price">Price (₹) *</label><input class="form-input" id="np-price" type="number" min="1" placeholder="85" /></div>
+                  <div class="form-group"><label class="form-label" for="np-unit">Unit *</label><select class="form-select" id="np-unit"><option>/kg</option><option>/500g</option><option>/250g</option><option>/bunch</option><option>/dozen</option><option>/litre</option><option>/500ml</option><option>/piece</option></select></div>
+                </div>
+                <div class="form-row">
+                  <div class="form-group"><label class="form-label" for="np-stock">Available Stock *</label><input class="form-input" id="np-stock" type="number" min="1" placeholder="50" /></div>
+                  <div class="form-group"><label class="form-label" for="np-sunit">Stock Unit</label><select class="form-select" id="np-sunit"><option>kg</option><option>pieces</option><option>litres</option><option>bunches</option></select></div>
+                </div>
+                <div class="form-group"><label class="form-label" for="np-harvest">Harvest Date</label><input class="form-input" id="np-harvest" type="date" /></div>
+                <div class="form-group"><label class="form-label" for="np-desc">Product Description</label><textarea class="form-textarea" id="np-desc" placeholder="Describe your product — growing methods, taste, storage tips…"></textarea></div>
+              </div>
+
+              <div>
+                <div class="form-group">
+                  <label class="form-label" for="np-photo">Product Photo (Optional)</label>
+                  <label class="img-upload" for="np-photo">
+                    <div class="img-upload-icon">📸</div>
+                    <p>Click to upload a product photo</p>
+                    <small>JPG, PNG or WEBP · Max 5MB (auto-uses category photo if omitted)</small>
+                    <img id="np-preview" class="img-upload-preview" alt="Uploaded product preview" />
+                  </label>
+                  <input id="np-photo" type="file" accept="image/*" style="display:none;" onchange="handleProductImageSelect(this)" />
+                </div>
+                <div class="form-group" style="margin-top:1rem;"><label class="form-label" for="np-moq">Minimum Order Quantity</label><input class="form-input" id="np-moq" type="number" min="1" value="1" /></div>
+                <div style="background:var(--cream);border-radius:8px;padding:1.2rem;margin-top:1rem;">
+                  <div style="font-size:.8rem;font-weight:600;color:var(--soil);margin-bottom:.4rem;">📋 Instant Storefront Sync</div>
+                  <div style="font-size:.78rem;color:#6b5540;line-height:1.65;">Publishing adds your item immediately to <b>My Listings</b> and the main <b>AgriConnect Storefront</b>.</div>
+                </div>
+              </div>
+            </div>
+            <div style="display:flex;gap:.8rem;flex-wrap:wrap;margin-top:1.8rem;">
+              <button type="button" class="btn btn-secondary" onclick="submitProduct()">🌱 Publish Listing</button>
+              <button type="button" class="btn btn-outline" onclick="showFarmerSection('f-products')">Cancel</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- F: ORDERS -->
+        <div id="fs-f-orders" style="display:none;">
+          <div class="dash-topbar"><h1>Incoming <span>Orders</span></h1></div>
+          <div class="orders-section">
+            <div class="section-hdr">
+              <h3>All Orders</h3>
+              <select class="form-select" id="f-order-filter" style="width:170px;" onchange="renderFarmerOrders()" aria-label="Filter farmer orders">
+                <option value="all">All Orders</option>
+                <option value="pending">Pending</option>
+                <option value="transit">In Transit</option>
+                <option value="delivered">Delivered</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Order ID</th><th>Customer</th><th>Product</th><th>Qty</th><th>Amount</th><th>Date</th><th>Status</th><th>Action</th></tr></thead>
+                <tbody id="farmerAllOrdersBody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- F: EARNINGS -->
+        <div id="fs-f-earnings" style="display:none;">
+          <div class="dash-topbar"><h1>My <span>Earnings</span></h1><button type="button" class="btn btn-primary btn-sm" onclick="showToast('Payout of ₹4,280 requested!','success')">Request Payout</button></div>
+          <div class="stats-grid">
+            <div class="stat-card"><div class="stat-icon green">💰</div><div class="stat-val">₹18,420</div><div class="stat-lbl">This Month</div><div class="stat-trend">↑ 23% vs last month</div></div>
+            <div class="stat-card"><div class="stat-icon amber">📅</div><div class="stat-val">₹1,42,500</div><div class="stat-lbl">Total Lifetime</div><div class="stat-trend">Since Jun 2023</div></div>
+            <div class="stat-card"><div class="stat-icon blue">⏳</div><div class="stat-val">₹4,280</div><div class="stat-lbl">Pending Payout</div><div class="stat-trend">Due 2 Apr 2026</div></div>
+            <div class="stat-card"><div class="stat-icon orange">📤</div><div class="stat-val">₹1,38,220</div><div class="stat-lbl">Total Paid Out</div><div class="stat-trend">To your bank account</div></div>
+          </div>
+          <div class="orders-section">
+            <div class="section-hdr"><h3>Payout History</h3></div>
+            <div class="table-wrap">
+              <table>
+                <thead><tr><th>Payout ID</th><th>Period</th><th>Orders</th><th>Amount</th><th>Date</th><th>Status</th></tr></thead>
+                <tbody>
+                  <tr><td><b>#PO-00089</b></td><td>Mar 1–15, 2026</td><td>23 orders</td><td>₹9,840</td><td>17 Mar 2026</td><td><span class="status-badge delivered">✓ Paid</span></td></tr>
+                  <tr><td><b>#PO-00082</b></td><td>Feb 16–28, 2026</td><td>19 orders</td><td>₹7,920</td><td>2 Mar 2026</td><td><span class="status-badge delivered">✓ Paid</span></td></tr>
+                  <tr><td><b>#PO-00076</b></td><td>Feb 1–15, 2026</td><td>16 orders</td><td>₹6,600</td><td>17 Feb 2026</td><td><span class="status-badge delivered">✓ Paid</span></td></tr>
+                  <tr><td><b>#PO-00071</b></td><td>Jan 16–31, 2026</td><td>21 orders</td><td>₹8,400</td><td>2 Feb 2026</td><td><span class="status-badge delivered">✓ Paid</span></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+
+        <!-- F: PROFILE -->
+        <div id="fs-f-profile" style="display:none;">
+          <div class="dash-topbar"><h1>Farm <span>Profile</span></h1><button type="button" class="btn btn-primary btn-sm" onclick="showToast('Farm profile updated!','success')">Save Changes</button></div>
+          <div class="profile-grid">
+            <div class="profile-card">
+              <h4>Farm Information</h4>
+              <div class="form-group"><label class="form-label">Farm Name</label><input class="form-input" value="Rajan Organic Farms" /></div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">Owner Name</label><input class="form-input" value="Rajan Patil" /></div>
+                <div class="form-group"><label class="form-label">Farm Size</label><input class="form-input" value="12 Acres" /></div>
+              </div>
+              <div class="form-row">
+                <div class="form-group"><label class="form-label">State</label><input class="form-input" value="Maharashtra" /></div>
+                <div class="form-group"><label class="form-label">District</label><input class="form-input" value="Nashik" /></div>
+              </div>
+              <div class="form-group"><label class="form-label">Primary Crops</label><input class="form-input" value="Tomatoes, Onions, Grapes, Carrots" /></div>
+              <div class="form-group"><label class="form-label">Farm Description</label><textarea class="form-textarea">We follow traditional organic farming methods handed down through three generations. Our produce is grown without chemical pesticides and harvested fresh to order.</textarea></div>
+            </div>
+            <div class="profile-card">
+              <h4>Bank &amp; Payment Details</h4>
+              <div class="form-group"><label class="form-label">Bank Account Number</label><input class="form-input" type="password" value="12345678901234" /></div>
+              <div class="form-group"><label class="form-label">IFSC Code</label><input class="form-input" value="SBIN0012345" /></div>
+              <div class="form-group"><label class="form-label">Account Holder Name</label><input class="form-input" value="Rajan Vasant Patil" /></div>
+              <div class="form-group"><label class="form-label">UPI ID (optional)</label><input class="form-input" value="rajan.patil@upi" /></div>
+              <div class="alert alert-success">✓ Bank account verified and linked</div>
+            </div>
+          </div>
+        </div>
+      </main>
+    </div>
+  </div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
